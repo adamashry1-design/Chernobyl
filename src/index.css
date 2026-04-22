@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* Base styles */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: black;
+  overflow-x: hidden;
+}
+
+/* Smoke animations */
+.smoke-layer-1 {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(60, 60, 60, 0.4) 0%,
+    transparent 70%
+  );
+  animation: smoke-drift-1 8s ease-in-out infinite;
+}
+
+.smoke-layer-2 {
+  background: radial-gradient(
+    ellipse at 60% center,
+    rgba(50, 50, 50, 0.35) 0%,
+    transparent 70%
+  );
+  animation: smoke-drift-2 12s ease-in-out infinite;
+}
+
+.smoke-layer-3 {
+  background: radial-gradient(
+    ellipse at 40% center,
+    rgba(40, 40, 40, 0.3) 0%,
+    transparent 70%
+  );
+  animation: smoke-drift-3 10s ease-in-out infinite;
+}
+
+@keyframes smoke-drift-1 {
+  0%,
+  100% {
+    transform: translateX(0) scaleY(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateX(5%) scaleY(1.15);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(-3%) scaleY(0.9);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translateX(4%) scaleY(1.1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes smoke-drift-2 {
+  0%,
+  100% {
+    transform: translateX(0) scaleY(1);
+    opacity: 0.5;
+  }
+  33% {
+    transform: translateX(-6%) scaleY(1.2);
+    opacity: 0.7;
+  }
+  66% {
+    transform: translateX(3%) scaleY(0.85);
+    opacity: 0.4;
+  }
+}
+
+@keyframes smoke-drift-3 {
+  0%,
+  100% {
+    transform: translateX(0) scaleY(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateX(7%) scaleY(1.25);
+    opacity: 0.65;
+  }
+}
+
+/* Flickering lights */
+.flicker-light {
+  animation: flicker 3s ease-in-out infinite;
+}
+
+.flicker-light-delayed {
+  animation: flicker 4s ease-in-out 1s infinite;
+}
+
+.flicker-light-slow {
+  animation: flicker 5s ease-in-out 0.5s infinite;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.3;
+    box-shadow: 0 0 4px 1px rgba(251, 191, 36, 0.3);
+  }
+  10% {
+    opacity: 0.9;
+    box-shadow: 0 0 8px 3px rgba(251, 191, 36, 0.6);
+  }
+  15% {
+    opacity: 0.2;
+    box-shadow: 0 0 2px 1px rgba(251, 191, 36, 0.2);
+  }
+  25% {
+    opacity: 0.7;
+    box-shadow: 0 0 6px 2px rgba(251, 191, 36, 0.5);
+  }
+  40% {
+    opacity: 0.4;
+    box-shadow: 0 0 3px 1px rgba(251, 191, 36, 0.3);
+  }
+  60% {
+    opacity: 0.85;
+    box-shadow: 0 0 7px 3px rgba(251, 191, 36, 0.55);
+  }
+  70% {
+    opacity: 0.25;
+    box-shadow: 0 0 2px 1px rgba(251, 191, 36, 0.25);
+  }
+  85% {
+    opacity: 0.6;
+    box-shadow: 0 0 5px 2px rgba(251, 191, 36, 0.4);
+  }
+}
+
+/* Scrollbar styling for webkit */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
